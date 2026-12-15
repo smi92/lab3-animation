@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №3 (Вариант 6)</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            padding: 30px;
+        }
+        h2 { margin-bottom: 10px; }
+        .task-box { display: flex; flex-direction: column; align-items: center; }
+
+        /* ==========================================
+           ЗАДАНИЕ 1: КОТИК (Анимация 1)
+           ========================================== */
+        .cat-wrapper {
+            width: 350px;
+            height: 350px;
+            background-color: #222;
+            position: relative;
+            border: 2px solid #444;
+            overflow: hidden;
+        }
+        /* Уши */
+        .ear {
+            position: absolute;
+            width: 80px;
+            height: 160px;
+            background: white;
+            top: 30px;
+            border-radius: 50% 50% 10% 10% / 70% 70% 20% 20%;
+        }
+        .ear.left {
+            left: 70px;
+            transform: rotate(-10deg);
+        }
+        .ear.right {
+            right: 70px;
+            transform: rotate(10deg);
+        }
+        /* Глаза */
+        .eye {
+            position: absolute;
+            width: 80px;
+            height: 65px;
+            background: white;
+            border-radius: 50%;
+            top: 160px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: blink 4s infinite;
+        }
+        .eye.left { left: 60px; }
+        .eye.right { right: 60px; }
+        
+        /* Зрачок */
+        .pupil {
+            width: 35px;
+            height: 45px;
+            background: #222;
+            border-radius: 50%;
+            position: relative;
+            animation: lookAround 4s infinite;
+        }
+        .pupil::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            top: 8px;
+            left: 6px;
+        }
+        /* Носик */
+        .nose {
+            position: absolute;
+            width: 30px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            left: 160px;
+            top: 235px;
+            animation: noseTwitch 4s infinite;
+        }
+        /* Рот */
+        .mouth {
+            position: absolute;
+            width: 65px;
+            height: 25px;
+            background: white;
+            border-radius: 50%;
+            left: 142px;
+            top: 275px;
+            animation: mouthMove 4s infinite;
+        }
+
+        @keyframes blink {
+            0%, 40%, 48%, 100% { transform: scaleY(1); }
+            43%, 45% { transform: scaleY(0.05); } /* Моргание */
+        }
+        @keyframes lookAround {
+            0%, 50% { transform: translateX(0); }
+            60%, 75% { transform: translateX(-20px); } /* Смотрит влево */
+            80%, 95% { transform: translateX(20px); }  /* Смотрит вправо */
+            100% { transform: translateX(0); }
+        }
+        @keyframes noseTwitch {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes mouthMove {
+            0%, 65%, 85%, 100% { transform: scale(1) translateY(0); }
+            70%, 80% { transform: scale(1.4, 1.8) translateY(-5px); } /* Открывается рот */
+        }
+
+        /* ==========================================
+           ЗАДАНИЕ 4: КОСМОНАВТ (Анимация 4)
+           ========================================== */
+        .space-wrapper {
+            width: 350px;
+            height: 350px;
+            background-color: #0b4f6c;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #444;
+        }
+        /* Круг внутри */
+        .space-circle {
+            width: 280px;
+            height: 280px;
+            background-color: #083d54;
+            border-radius: 50%;
+            position: absolute;
+            top: 35px;
+            left: 35px;
+        }
+        /* Планета */
+        .planet {
+            width: 130px;
+            height: 130px;
+            background: radial-gradient(circle at 30% 30%, #ffb347, #ff7b00);
+            border-radius: 50%;
+            position: absolute;
+            top: 40px;
+            right: 50px;
+            box-shadow: inset -15px -15px 0px rgba(0,0,0,0.15);
+        }
+        .planet::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(transparent, transparent 20px, rgba(255,255,255,0.2) 20px, rgba(255,255,255,0.2) 30px);
+            border-radius: 50%;
+        }
+        /* Космонавт (упрощенный CSS-рисунок) */
+        .astronaut {
+            position: absolute;
+            width: 90px;
+            height: 110px;
+            top: 140px;
+            left: 90px;
+            animation: floatAstronaut 6s ease-in-out infinite alternate;
+            z-index: 2;
+        }
+        .astro-body {
+            width: 60px;
+            height: 70px;
+            background: #fff;
+            border-radius: 20px;
+            position: absolute;
+            top: 30px;
+            left: 15px;
+            transform: rotate(15deg);
+            box-shadow: inset -5px -5px 0 #ccc;
+        }
+        .astro-head {
+            width: 55px;
+            height: 50px;
+            background: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 10px;
+            box-shadow: inset -5px -5px 0 #ccc;
+        }
+        .astro-visor {
+            width: 38px;
+            height: 26px;
+            background: #333;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            left: 16px;
+            border: 2px solid #ccc;
+        }
+        .astro-arm, .astro-leg {
+            background: #fff;
+            position: absolute;
+            border-radius: 10px;
+        }
+        .astro-leg-l { width: 22px; height: 40px; top: 85px; left: 12px; transform: rotate(25deg); }
+        .astro-leg-r { width: 22px; height: 40px; top: 90px; left: 48px; transform: rotate(-35deg); }
+        .astro-arm-l { width: 18px; height: 35px; top: 35px; left: -5px; transform: rotate(-45deg); }
+        .astro-arm-r { width: 18px; height: 35px; top: 35px; left: 68px; transform: rotate(60deg); }
+        
+        /* Шланг */
+        .hose {
+            width: 50px;
+            height: 40px;
+            border: 5px solid #3b5bdb;
+            border-radius: 50%;
+            position: absolute;
+            top: 60px;
+            left: 45px;
+            border-left-color: transparent;
+            border-top-color: transparent;
+            transform: rotate(20deg);
+        }
+
+        /* Звезды */
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+        .star:nth-child(1) { top: 60px; left: 80px; animation-delay: 0s; }
+        .star:nth-child(2) { top: 120px; left: 40px; animation-delay: 0.5s; }
+        .star:nth-child(3) { top: 240px; left: 70px; animation-delay: 1s; }
+        .star:nth-child(4) { bottom: 40px; left: 160px; animation-delay: 0.2s; }
+        .star:nth-child(5) { top: 200px; right: 70px; animation-delay: 1.2s; }
+        .star:nth-child(6) { top: 20px; left: 150px; animation-delay: 0.8s; }
+
+        @keyframes floatAstronaut {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(20px, -15px) rotate(8deg); }
+            100% { transform: translate(-10px, 10px) rotate(-5deg); }
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* ==========================================
+           ЗАДАНИЕ 16: ЧАСЫ (Анимация 16)
+           ========================================== */
+        .clock-wrapper {
+            width: 300px;
+            height: 350px;
+            background: #fff;
+            color: #333;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .clock-title {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 18px;
+            color: #333;
+            border-bottom: 1px solid #ccc;
+            width: 260px;
+            padding-bottom: 5px;
+        }
+        .clock-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 50px;
+            height: 3px;
+            background: #1c5d99;
+        }
+        /* Циферблат */
+        .clock-face {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            position: relative;
+            margin-top: 20px;
+        }
+        /* Деления (сделаны через repeating-conic-gradient) */
+        .clock-face::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: repeating-conic-gradient(
+                #1c5d99 0deg 2deg,
+                transparent 2deg 6deg
+            );
+            -webkit-mask: radial-gradient(transparent 68%, #000 69%);
+            mask: radial-gradient(transparent 68%, #000 69%);
+        }
+        .clock-face::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: repeating-conic-gradient(
+                #1c5d99 0deg 3deg,
+                transparent 3deg 30deg
+            );
+            -webkit-mask: radial-gradient(transparent 70%, #000 71%);
+            mask: radial-gradient(transparent 70%, #000 71%);
+        }
+        /* Стрелки */
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            background: #000;
+            border-radius: 2px;
+            z-index: 2;
+        }
+        .hour-hand {
+            width: 4px;
+            height: 55px;
+            margin-left: -2px;
+            animation: rotateHour 43200s steps(43200) infinite; /* 12 часов = 43200 сек */
+        }
+        .minute-hand {
+            width: 3px;
+            height: 75px;
+            margin-left: -1.5px;
+            animation: rotateMinute 3600s steps(3600) infinite; /* 60 мин = 3600 сек */
+        }
+        .second-hand {
+            width: 1.5px;
+            height: 85px;
+            margin-left: -0.75px;
+            background: #d9534f;
+            animation: rotateSecond 60s steps(60) infinite; /* 60 сек */
+        }
+        /* Центр */
+        .clock-center {
+            width: 8px;
+            height: 8px;
+            background: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+        }
+
+        @keyframes rotateSecond {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes rotateMinute {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes rotateHour {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==========================================
+           ЗАДАНИЕ 22: TARDIS 3D (Анимация 22)
+           ========================================== */
+        .tardis-scene {
+            width: 300px;
+            height: 400px;
+            background: #fff;
+            perspective: 800px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .tardis-3d {
+            width: 100px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spinTardis 8s linear infinite;
+        }
+        .tardis-face {
+            position: absolute;
+            width: 100px;
+            height: 200px;
+            background: #2c4a70;
+            border: 3px solid #1b2f4c;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 5px;
+            color: #fff;
+            font-size: 7px;
+            font-weight: bold;
+            text-align: center;
+        }
+        /* Окна и панели на гранях */
+        .face-panel {
+            width: 100%;
+            height: 100%;
+            border: 1px solid #1b2f4c;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            padding: 4px;
+            box-sizing: border-box;
+        }
+        .window {
+            background: #dbe9f6;
+            border: 2px solid #1b2f4c;
+            height: 45px;
+            position: relative;
+        }
+        .window::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 45%, #1b2f4c 45%, #1b2f4c 55%, transparent 55%),
+                        linear-gradient(transparent 45%, #1b2f4c 45%, #1b2f4c 55%, transparent 55%);
+        }
+        .panel-box {
+            grid-column: span 2;
+            border: 1px solid #1b2f4c;
+            height: 35px;
+            background: #355682;
+        }
+
+        /* Расстановка 4 граней */
+        .front  { transform: rotateY(0deg) translateZ(50px); }
+        .back   { transform: rotateY(180deg) translateZ(50px); }
+        .left   { transform: rotateY(-90deg) translateZ(50px); }
+        .right  { transform: rotateY(90deg) translateZ(50px); }
+        
+        /* Крыша и пол */
+        .top-face {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: #1b2f4c;
+            transform: rotateX(90deg) translateZ(50px) translateY(-50px);
+            top: -100px;
+            left: 0;
+        }
+
+        @keyframes spinTardis {
+            from { transform: rotateX(-15deg) rotateY(0deg); }
+            to { transform: rotateX(-15deg) rotateY(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЗАДАНИЕ 1 -->
+    <div class="task-box">
+        <h2>Анимация 1 (Котик)</h2>
+        <div class="cat-wrapper">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="eye left"><div class="pupil"></div></div>
+            <div class="eye right"><div class="pupil"></div></div>
+            <div class="nose"></div>
+            <div class="mouth"></div>
+        </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 4 -->
+    <div class="task-box">
+        <h2>Анимация 4 (Космонавт)</h2>
+        <div class="space-wrapper">
+            <div class="space-circle"></div>
+            <div class="planet"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            
+            <div class="astronaut">
+                <div class="astro-head"><div class="astro-visor"></div></div>
+                <div class="astro-body"></div>
+                <div class="astro-arm astro-arm-l"></div>
+                <div class="astro-arm astro-arm-r"></div>
+                <div class="astro-leg astro-leg-l"></div>
+                <div class="astro-leg astro-leg-r"></div>
+                <div class="hose"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 16 -->
+    <div class="task-box">
+        <h2>Анимация 16 (Часы)</h2>
+        <div class="clock-wrapper">
+            <div class="clock-title">Время</div>
+            <div class="clock-face">
+                <div class="hand hour-hand"></div>
+                <div class="hand minute-hand"></div>
+                <div class="hand second-hand"></div>
+                <div class="clock-center"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЗАДАНИЕ 22 -->
+    <div class="task-box">
+        <h2>Анимация 22 (TARDIS 3D)</h2>
+        <div class="tardis-scene">
+            <div class="tardis-3d">
+                <!-- Передняя грань -->
+                <div class="tardis-face front">
+                    <div>POLICE BOX</div>
+                    <div class="face-panel">
+                        <div class="window"></div>
+                        <div class="window"></div>
+                        <div class="panel-box"></div>
+                        <div class="panel-box"></div>
+                    </div>
+                </div>
+                <!-- Задняя грань -->
+                <div class="tardis-face back">
+                    <div>POLICE BOX</div>
+                    <div class="face-panel">
+                        <div class="window"></div>
+                        <div class="window"></div>
+                        <div class="panel-box"></div>
+                        <div class="panel-box"></div>
+                    </div>
+                </div>
+                <!-- Левая грань -->
+                <div class="tardis-face left">
+                    <div>POLICE BOX</div>
+                    <div class="face-panel">
+                        <div class="window"></div>
+                        <div class="window"></div>
+                        <div class="panel-box"></div>
+                        <div class="panel-box"></div>
+                    </div>
+                </div>
+                <!-- Правая грань -->
+                <div class="tardis-face right">
+                    <div>POLICE BOX</div>
+                    <div class="face-panel">
+                        <div class="window"></div>
+                        <div class="window"></div>
+                        <div class="panel-box"></div>
+                        <div class="panel-box"></div>
+                    </div>
+                </div>
+                <div class="top-face"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
